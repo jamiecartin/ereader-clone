@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folio Reader</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1ea; color: #222; }
+      main { max-width: 720px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; }
+      header, footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+      #viewer { flex: 1; background: #fffdf8; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+      button { font-size: 15px; padding: 6px 14px; cursor: pointer; }
+      #status { font-size: 12px; color: #666; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><strong>Folio Reader</strong><span id="status">Loading…</span></header>
+      <div id="viewer"></div>
+      <footer>
+        <button id="prev">← Previous</button>
+        <button id="next">Next →</button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
