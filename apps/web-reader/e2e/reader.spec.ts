@@ -55,6 +55,9 @@ test("opens your own book and keeps a separate place for it", async ({ page }) =
   await page.locator("#file").setInputFiles(await book("mine.epub"));
   await expect(page.locator("#title")).toHaveText("Test Book");
   await expectText(page, "Some words to read.");
+  // The chapter name appears once the first page is saved as your place. Without this wait,
+  // that save could be mistaken for the page turn below.
+  await expect(page.locator("#chapter")).toHaveText("First chapter");
 
   // Read on a little with the keyboard, then leave and come back.
   const before = await savedPlaces(page);
