@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   // Relative links, so the built site works from any folder, including the
@@ -9,5 +9,9 @@ export default defineConfig({
   resolve: {
     // epub.js asks for JSZip by a different path than we do. Point both at one copy.
     alias: { "jszip/dist/jszip": "jszip" },
+  },
+  test: {
+    environment: "jsdom",
+    include: ["test/**/*.test.ts"],
   },
 });

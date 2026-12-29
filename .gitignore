@@ -1,3 +1,5 @@
 node_modules
 dist
 apps/web-reader/public/book.epub
+test-results
+playwright-report
