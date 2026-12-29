@@ -4,6 +4,10 @@
 
 A small EPUB reader that runs in the browser. Open a book, read it a page at a time, and pick up where you stopped. Books stay on your device.
 
+**[Try the live demo](https://jamiecartin.github.io/ereader-clone/)**
+
+![Folio Reader showing chapter 2 of its sample book, with buttons for contents, text size and theme](docs/screenshot.png)
+
 ## What it does
 
 - Opens your own EPUB files, with a file picker or by dragging one onto the page
@@ -34,7 +38,7 @@ Open the address it prints.
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run test:e2e` | Runs the browser tests against that build. The first time, run `npx playwright install chromium` |
 
-GitHub Actions runs the tests and the build on every push.
+GitHub Actions runs the tests and the build on every push, and publishes the demo from `main` when they pass.
 
 ## How it works
 
