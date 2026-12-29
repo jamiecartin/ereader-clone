@@ -25,6 +25,14 @@ const savedPlaces = (page: Page) => page.evaluate(() => JSON.stringify(localStor
 const pageOffset = (page: Page) =>
   page.locator("#viewer .epub-container").evaluate((element) => element.scrollLeft);
 
+/** The book is laid out once for the space it has, so that space must not change afterwards. */
+const expectNothingCutOff = async (page: Page) => {
+  const heights = await page.evaluate(() =>
+    ["#viewer", "#viewer .epub-container"].map((name) => document.querySelector(name)?.clientHeight),
+  );
+  expect(heights[1]).toBe(heights[0]);
+};
+
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("#title")).toHaveText("The Lighthouse Keeper's Ledger");
@@ -70,6 +78,7 @@ test("explains a bad file and keeps the current book open", async ({ page }) => 
     buffer: Buffer.from("this is not a book"),
   });
   await expect(page.getByRole("alert")).toContainText("isn't an EPUB");
+  await expectNothingCutOff(page);
   await expectText(page, "Mara found the ledger");
 });
 
@@ -114,4 +123,11 @@ test("fits the screen without scrolling sideways", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
   await expect(page.getByRole("button", { name: "Next" })).toBeInViewport();
+
+  await expect(page.locator("#percent")).not.toBeEmpty();
+  await expectNothingCutOff(page);
+
+  const top = async (name: string) =>
+    (await page.getByRole("button", { name }).boundingBox())?.y;
+  expect(await top("Use dark theme")).toBe(await top("Contents")); // One row of buttons.
 });

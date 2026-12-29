@@ -113,8 +113,15 @@ h1 {
   text-align: center;
 }
 
-#chapter {
+/* Hold the space for both lines from the start. If the footer grew once they were filled
+   in, the page above would shrink and its last line could be cut off. */
+#chapter,
+#percent {
   display: block;
+  height: 1.4em;
+}
+
+#chapter {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -126,12 +133,18 @@ progress {
   accent-color: var(--accent);
 }
 
+/* Sits on top of the page for the same reason: pushing it down would cut off the last line. */
 #problem {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 1;
+  width: min(560px, calc(100vw - 24px));
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 12px;
   justify-content: space-between;
-  margin: 0 12px 10px;
   padding: 8px 8px 8px 14px;
   border: 1px solid #b3412e;
   border-radius: 8px;
@@ -204,6 +217,23 @@ h2 {
   background: var(--background);
   font-size: 22px;
   opacity: 0.94;
+}
+
+/* Keeps the toolbar on one row on phones. */
+@media (max-width: 480px) {
+  header {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  header button {
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+
+  .reading-settings {
+    gap: 6px;
+  }
 }
 
 @media (min-width: 700px) {
