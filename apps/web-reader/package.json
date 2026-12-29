@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "book": "cd sample-book && rm -f ../public/book.epub && zip -X0q ../public/book.epub mimetype && zip -Xr9Dq ../public/book.epub META-INF OEBPS",
+    "book": "mkdir -p public && rm -f public/book.epub && cd ../../samples/books/lighthouse-keepers-ledger && zip -X0q ../../../apps/web-reader/public/book.epub mimetype && zip -Xr9Dq ../../../apps/web-reader/public/book.epub META-INF OEBPS",
     "dev": "npm run book && vite",
     "build": "tsc && vite build"
   },
