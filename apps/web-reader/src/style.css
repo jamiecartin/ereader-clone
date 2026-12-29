@@ -1,0 +1,224 @@
+:root {
+  color-scheme: light;
+  --background: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #222;
+  --quiet: #5f5a50;
+  --line: #d8d2c4;
+  --accent: #1a5a8a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121416;
+  --paper: #1b1d20;
+  --ink: #e4dfd5;
+  --quiet: #a8a397;
+  --line: #383b40;
+  --accent: #8fbce6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+  height: 100vh;
+  height: 100dvh; /* Leaves room for the address bar on phones. */
+  margin: 0 auto;
+}
+
+button {
+  min-width: 44px; /* Big enough for a thumb. */
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+header {
+  flex-wrap: wrap;
+}
+
+h1 {
+  flex: 1 1 100%;
+  overflow: hidden;
+  margin: 0;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reading-settings {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+.progress {
+  flex: 1;
+  min-width: 0;
+  color: var(--quiet);
+  font-size: 14px;
+  text-align: center;
+}
+
+#chapter {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+}
+
+#problem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 0 12px 10px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid #b3412e;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+#problem p {
+  margin: 0;
+}
+
+#contents {
+  width: min(420px, calc(100vw - 32px));
+  max-height: 80vh;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--ink);
+}
+
+#contents::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.contents-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#chapter-list ol {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#chapter-list ol ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#chapter-list button {
+  width: 100%;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+}
+
+#chapter-list button:hover {
+  border-color: var(--line);
+}
+
+#chapter-list [aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#drop-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border: 4px dashed var(--accent);
+  background: var(--background);
+  font-size: 22px;
+  opacity: 0.94;
+}
+
+@media (min-width: 700px) {
+  header {
+    flex-wrap: nowrap;
+  }
+
+  h1 {
+    flex: 1;
+    order: 1;
+    text-align: center;
+  }
+
+  .reading-settings {
+    order: 2;
+    margin-left: 0;
+  }
+}

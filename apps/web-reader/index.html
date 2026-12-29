@@ -3,25 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Books can come from anywhere, so the page may only load its own files and files
+         unpacked from the open book (blob:). A book can't run scripts, phone home with a
+         remote image, or send a form. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'self'"
+    />
+    <meta name="description" content="A small e-book reader that runs in your browser and keeps your books on your device." />
     <title>Folio Reader</title>
-    <style>
-      body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1ea; color: #222; }
-      main { max-width: 720px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; }
-      header, footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
-      #viewer { flex: 1; background: #fffdf8; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-      button { font-size: 15px; padding: 6px 14px; cursor: pointer; }
-      #status { font-size: 12px; color: #666; }
-    </style>
+    <link rel="icon" href="data:," />
   </head>
   <body>
     <main>
-      <header><strong>Folio Reader</strong><span id="status">Loading…</span></header>
+      <header>
+        <h1 id="title">Folio Reader</h1>
+        <button id="open-contents" type="button" disabled>Contents</button>
+        <button id="open-file" type="button">Open a book</button>
+        <input id="file" type="file" accept=".epub,application/epub+zip" hidden />
+        <div class="reading-settings">
+          <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+          <button id="larger" type="button" aria-label="Larger text">A+</button>
+          <button id="theme" type="button">Dark</button>
+        </div>
+      </header>
+
+      <div id="problem" role="alert" hidden>
+        <p id="problem-text"></p>
+        <button id="dismiss" type="button">Close</button>
+      </div>
+
       <div id="viewer"></div>
+
       <footer>
-        <button id="prev">← Previous</button>
-        <button id="next">Next →</button>
+        <button id="previous" type="button">Previous</button>
+        <div class="progress">
+          <span id="chapter"></span>
+          <progress id="progress" max="100" value="0" aria-label="Progress through the book"></progress>
+          <span id="percent"></span>
+        </div>
+        <button id="next" type="button">Next</button>
       </footer>
     </main>
+
+    <dialog id="contents" aria-labelledby="contents-title">
+      <div class="contents-header">
+        <h2 id="contents-title">Contents</h2>
+        <button id="close-contents" type="button">Close</button>
+      </div>
+      <nav id="chapter-list" aria-label="Chapters"></nav>
+    </dialog>
+
+    <div id="drop-hint" hidden>Drop your EPUB to open it</div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
