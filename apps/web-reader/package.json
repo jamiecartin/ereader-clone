@@ -4,15 +4,22 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "book": "mkdir -p public && rm -f public/book.epub && cd ../../samples/books/lighthouse-keepers-ledger && zip -X0q ../../../apps/web-reader/public/book.epub mimetype && zip -Xr9Dq ../../../apps/web-reader/public/book.epub META-INF OEBPS",
+    "book": "node scripts/pack-sample.mjs",
     "dev": "npm run book && vite",
-    "build": "tsc && vite build"
+    "build": "npm run check && npm run book && vite build",
+    "preview": "vite preview",
+    "check": "tsc"
   },
   "dependencies": {
-    "epubjs": "^0.3.93"
+    "epubjs": "^0.3.93",
+    "jszip": "^3.10.2"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.9.12"
   }
 }
